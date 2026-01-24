@@ -1,5 +1,4 @@
-// Task Manager App.cpp : This file contains the 'main' function. Program execution begins and ends there.
-//
+// NOTE: This project is currently in progress.
 
 #include <iostream>
 #include "Task.h"
@@ -18,42 +17,76 @@ void testPrintTask(Task t1)
 
 int main()
 {
-    bool testMode = true;
+    bool testMode = false;
     
     if (testMode == true)
     {
-        Task t1("Hello", LOW, false);
-        Task t2("Refactor listTask", MEDIUM, false);
-        Task t3("Test Everything", HIGH, false);
+        //Task t1("Hello", LOW, false);
+        //Task t2("Refactor listTask", MEDIUM, false);
+        //Task t3("Test Everything", HIGH, false);
         TaskManager taskManager;
         //std::cout << t1.getIsComplete();
-        taskManager.addTask(t1);
-        taskManager.addTask(t2);
-        taskManager.addTask(t3);
-        t1.setIsComplete(true);
-        taskManager.addTask(t1);
-        taskManager.listTasks();
+        //taskManager.addTask(t1);
+        //taskManager.addTask(t2);
+        //taskManager.addTask(t3);
+        //t1.setIsComplete(true);
+        //taskManager.addTask(t1);
+        //taskManager.listTasks();
         ///std::cout << t1.getIsComplete();
         //taskManager.listTasks();
-        taskManager.deleteTask(0);
+        //taskManager.deleteTask(0);
+        taskManager.readTasksFromFile();
         taskManager.listTasks();
-
+        //taskManager.saveTasksToFile();
     }
     else
     {
+        TaskManager taskManager;
+        Task task("default task", LOW, false);
+        bool exitProgram = false;
+        size_t menueOptionSelected = 0;
+
+        taskManager.readTasksFromFile();
+        taskManager.listTasks();
+        
+        while (not exitProgram)
+        {
+            std::cout << "Task Manager Menu\n";
+            std::cout << "1: Add Task\n";
+            std::cout << "2: Delete specific task\n";
+            std::cout << "3: Delete all tasks\n";
+            std::cout << "4: List Tasks\n";
+            std::cout << "5: Exit Task Manager\n\n";
+
+            std::cout << "Please select an option: ";
+            std::cin >> menueOptionSelected;
+            std::cout << "\n";
+            while ((menueOptionSelected < 1) or (menueOptionSelected > 5))
+            {
+                std::cout << "Invalid Option.. Try Again: ";
+                std::cin >> menueOptionSelected;
+                std::cout << "\n";
+            }
+
+            switch (menueOptionSelected)
+            {
+            case 1: //Add Task
+
+                break;
+            case 2: //Delete specific task
+                break;
+            case 3: //Delete all tasks
+                break;
+            case 4: //List Tasks
+                break;
+            case 5: //exit
+                exitProgram = true;
+                break;
+            }
+        }
 
     }
 
     return 0;
 }
 
-// Run program: Ctrl + F5 or Debug > Start Without Debugging menu
-// Debug program: F5 or Debug > Start Debugging menu
-
-// Tips for Getting Started: 
-//   1. Use the Solution Explorer window to add/manage files
-//   2. Use the Team Explorer window to connect to source control
-//   3. Use the Output window to see build output and other messages
-//   4. Use the Error List window to view errors
-//   5. Go to Project > Add New Item to create new code files, or Project > Add Existing Item to add existing code files to the project
-//   6. In the future, to open this project again, go to File > Open > Project and select the .sln file
