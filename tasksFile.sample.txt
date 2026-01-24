@@ -1,0 +1,3 @@
+Task 1 Sample|Low|1
+Study|High|0
+Gym|Medium|1
